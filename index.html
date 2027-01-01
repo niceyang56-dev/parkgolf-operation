@@ -720,11 +720,11 @@ function closeShortcutGuide() {
 
 /**************************************************
  * 7. 브라우저별 홈화면 추가 안내
- * 2026.11.30 가독성 개선
+ * 개선 : 2027.01.01
  * ------------------------------------------------
- * - 실행 메뉴 흰색 배경
- * - 진한 적색 글씨
- * - 단계별 번호 부여
+ * - 흰색 버튼 형태 제거
+ * - 실제 브라우저 메뉴 조작 안내
+ * - 단계별 번호 및 방향 화살표 표시
  * - 기존 브라우저별 안내 방식 유지
  **************************************************/
 
@@ -740,7 +740,8 @@ function showBrowserInstructions() {
   if (IS_SAMSUNG) {
 
     caption =
-      '화면 아래 메뉴에서 순서대로 선택';
+      '휴대전화 화면 아래의 실제 메뉴를 ' +
+      '열고 순서대로 선택하십시오.';
 
     steps = [
       '메뉴 (☰ 또는 ⋮)',
@@ -752,7 +753,8 @@ function showBrowserInstructions() {
   } else if (IS_IOS) {
 
     caption =
-      'Safari에서 순서대로 선택';
+      'Safari의 실제 공유 버튼을 ' +
+      '누르고 순서대로 선택하십시오.';
 
     steps = [
       '공유 버튼',
@@ -764,7 +766,8 @@ function showBrowserInstructions() {
   } else if (/Chrome|CriOS/i.test(UA)) {
 
     caption =
-      '브라우저 메뉴에서 순서대로 선택';
+      '브라우저의 실제 메뉴를 ' +
+      '열고 순서대로 선택하십시오.';
 
     steps = [
       '메뉴 (⋮)',
@@ -776,7 +779,8 @@ function showBrowserInstructions() {
   } else {
 
     caption =
-      '브라우저 메뉴에서 순서대로 선택';
+      '브라우저의 실제 메뉴를 ' +
+      '열고 순서대로 선택하십시오.';
 
     steps = [
       '메뉴 (⋮)',
@@ -786,7 +790,7 @@ function showBrowserInstructions() {
 
   }
 
-  // 2026.11.30 실행 메뉴 강조 표시
+  // 2027.01.01 일반 안내문 및 화살표 표시
   area.innerHTML =
     '<div class="action-caption">' +
     caption +
@@ -800,7 +804,9 @@ function showBrowserInstructions() {
         step +
         '</div>';
 
-    }).join('');
+    }).join(
+      '<div class="shortcut-step-arrow">↓</div>'
+    );
 
 }
 
