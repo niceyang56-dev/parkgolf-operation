@@ -341,37 +341,35 @@ button {
 
       <!-- 2027.01.01 바로가기 추가 안내 혼선 방지 -->
 
+<!-- 2027.01.01 바로가기 안내 화면 압축 개선 -->
+
 <div class="ready">
   홈 화면 바로가기 만들기
 </div>
 
 <div class="shortcut-guide-warning">
-  ※ 아래 글자는 버튼이 아닙니다.
+  ※ 아래 순서대로 메뉴를 조작하세요.
 </div>
 
-<div id="browserInstructions"></div>
+<div id="browserInstructions"
+     style="
+       border-top:1px solid #C39C39;
+       border-bottom:1px solid #C39C39;
+       padding:5px 0;
+       margin:5px 0;
+     ">
+</div>
 
 <div id="shortcutCompleteNotice"
-     class="shortcut-guide-warning"
-     style="
-       border-top:2px solid #C39C39;
-       padding-top:12px;
-       margin-top:15px;
-     ">
-  아직 바로가기 추가가<br>
-  완료되지 않았습니다.<br><br>
-
-  휴대전화 홈 화면에<br>
-  아이콘을 추가하신 후에만<br>
-  아래 버튼을 눌러 주십시오.
+     class="shortcut-guide-warning">
+  홈 화면에 아이콘이 생겼나요?
 </div>
 
 <button id="shortcutCompleteBtn"
         class="primary"
-        style="margin-top:10px;"
+        style="margin-top:5px;"
         onclick="completeShortcut()">
-  아이콘을 추가하셨나요?<br>
-  추가하셨으면 여기를 누르세요
+  예, 추가했습니다.
 </button>
 
       <!-- 2026.11.26 바로가기 완료 메시지 -->
