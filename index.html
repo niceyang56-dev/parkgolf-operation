@@ -657,18 +657,27 @@ function showReady() {
 
 /**************************************************
  * 2026.11.26 바로가기 추가 완료 확인
+ * 2027.01.01 안내문 혼선 방지 개선
  **************************************************/
 
 function completeShortcut() {
 
-  // 2026.11.27 완료 버튼 안내문 숨기기
+  // 완료 버튼 안내문 숨기기
   document.getElementById('shortcutCompleteNotice')
     .style.display = 'none';
 
-  // 기존 준비 완료 안내문 숨기기
+  // 준비 완료 안내문 숨기기
   document.querySelector('#readyArea .ready')
     .style.display = 'none';
 
+  // 2027.01.01 추가된 주의 문구 숨기기
+  document.querySelectorAll(
+    '#readyArea .shortcut-guide-warning'
+  ).forEach(function(el) {
+    el.style.display = 'none';
+  });
+
+  // 브라우저별 조작 안내문 숨기기
   document.getElementById('browserInstructions')
     .style.display = 'none';
 
