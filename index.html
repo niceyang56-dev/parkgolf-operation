@@ -741,10 +741,11 @@ function closeShortcutGuide() {
  * 7. 브라우저별 홈화면 추가 안내
  * 개선 : 2027.01.01
  * ------------------------------------------------
- * - 흰색 버튼 형태 제거
- * - 실제 브라우저 메뉴 조작 안내
- * - 단계별 번호 및 방향 화살표 표시
- * - 기존 브라우저별 안내 방식 유지
+ * - 중복 안내문 제거
+ * - 단계별 화살표 제거
+ * - 첫 번째 항목에 실제 메뉴 위치 표시
+ * - 화면 높이 최소화
+ * - 기존 브라우저 판별 방식 유지
  **************************************************/
 
 function showBrowserInstructions() {
@@ -753,17 +754,12 @@ function showBrowserInstructions() {
     document.getElementById('browserInstructions');
 
   let steps;
-  let caption;
 
   // 삼성 인터넷
   if (IS_SAMSUNG) {
 
-    caption =
-      '휴대전화 화면 아래의 실제 메뉴를 ' +
-      '열고 순서대로 선택하십시오.';
-
     steps = [
-      '메뉴 (☰ 또는 ⋮)',
+      '화면 맨 아래 메뉴(⋮)',
       '현재 페이지에 추가',
       '홈 화면 → 추가'
     ];
@@ -771,12 +767,8 @@ function showBrowserInstructions() {
   // 아이폰
   } else if (IS_IOS) {
 
-    caption =
-      'Safari의 실제 공유 버튼을 ' +
-      '누르고 순서대로 선택하십시오.';
-
     steps = [
-      '공유 버튼',
+      'Safari 공유 버튼',
       '홈 화면에 추가',
       '추가'
     ];
@@ -784,12 +776,8 @@ function showBrowserInstructions() {
   // Chrome
   } else if (/Chrome|CriOS/i.test(UA)) {
 
-    caption =
-      '브라우저의 실제 메뉴를 ' +
-      '열고 순서대로 선택하십시오.';
-
     steps = [
-      '메뉴 (⋮)',
+      '화면 상단 메뉴(⋮)',
       '설치 및 바로가기 만들기',
       '바로가기 만들기 → 추가'
     ];
@@ -797,24 +785,16 @@ function showBrowserInstructions() {
   // 기타 일반 브라우저
   } else {
 
-    caption =
-      '브라우저의 실제 메뉴를 ' +
-      '열고 순서대로 선택하십시오.';
-
     steps = [
-      '메뉴 (⋮)',
+      '브라우저 메뉴(⋮)',
       '홈 화면에 추가',
       '바로가기 추가 항목 (있는 경우)'
     ];
 
   }
 
-  // 2027.01.01 일반 안내문 및 화살표 표시
+  // 2027.01.01 번호만 사용하여 간결하게 표시
   area.innerHTML =
-    '<div class="action-caption">' +
-    caption +
-    '</div>' +
-
     steps.map(function(step, i) {
 
       return '<div class="action-step">' +
@@ -823,9 +803,7 @@ function showBrowserInstructions() {
         step +
         '</div>';
 
-    }).join(
-      '<div class="shortcut-step-arrow">↓</div>'
-    );
+    }).join('');
 
 }
 
